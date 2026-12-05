@@ -31,6 +31,25 @@ def convert_image_to_matrix(image_file, image_height, image_width):
 
     for r in range(image_height):
         row = []
-        for c in range(width):
-            row.append(flat_image[r * width + c])
-        image_in_2d.append(row)
+        for c in range(image_width):
+            row.append(flat_image[r * image_width + c])
+        image_in_matrix.append(row)
+    return image_in_matrix
+
+def convert_matrix_to_image(matrix: list) -> Image.Image:
+    out_array = numpy.array(matrix, dtype=numpy.uint8)
+    filtered_image = Image.fromarray(out_array)
+    return filtered_image
+
+
+def save_matrix_to_image(matrix, output_path):
+    out_image = convert_matrix_to_image(matrix)
+
+    if os.path.isdir(output_path):
+        out_image.save(os.path.join(output_path, "Output_image.png"))
+    else:
+        out_image.save(output_path)
+    return 0
+
+if __name__ == "__main__":
+    main()
