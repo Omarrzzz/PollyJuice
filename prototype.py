@@ -17,5 +17,3 @@ for r in range(height):
         row.append(flat_image[r * width + c])
 
     image_in_2d.append(row)
-
-print(image_in_2d)
