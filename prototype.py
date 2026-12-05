@@ -7,7 +7,7 @@ image = Image.open(file_name).convert("RGB")
 width = image.width
 height = image.height
 
-def convert_image_to_matrix(image_file:Image)->list:
+def convert_image_to_matrix(image_file):
     flat_image = image_file.get_flattened_data()
     image_in_2d = []
 
@@ -17,3 +17,4 @@ def convert_image_to_matrix(image_file:Image)->list:
             row.append(flat_image[r * width + c])
         image_in_2d.append(row)
 
+image.close()
