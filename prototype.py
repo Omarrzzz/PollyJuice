@@ -16,3 +16,16 @@ def convert_image_to_matrix(image_file:Image)->list:
         for c in range(width):
             row.append(flat_image[r * width + c])
         image_in_2d.append(row)
+    return image_in_2d
+
+matrix = convert_image_to_matrix(image)
+
+
+
+
+
+
+def convert_matrix_to_image(matrix:list)->Image.Image:
+    out_array = numpy.array(matrix, dtype=numpy.uint8)
+    filtered_image = Image.fromarray(out_array)
+    return filtered_image
