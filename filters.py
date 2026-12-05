@@ -26,3 +26,19 @@ def grayscale(image_in_2d:list, height:int, width:int):
         grayed_image_in_2d.append(row)
 
     return grayed_image_in_2d
+
+# TODO Blur effect
+
+# TODO Sharpness effect
+
+# TODO Brightness effect
+
+# TODO Contrast effect
+
+# TODO Saturation effect
+
+# TODO Postraize effect
+
+# TODO Edge detection
+  
+# TODO Pixelation effect
