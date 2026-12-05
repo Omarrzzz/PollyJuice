@@ -1,31 +1,36 @@
 from PIL import Image
 import numpy
+import os
+
+import filters
 
 file_name = input("File Name: ").strip()
+path = input("Distination to save the image: ").strip() or "~/Pictures/"
+path = os.path.expanduser(path) ## replaces ~ with the coorespining distination 
 
-image = Image.open(file_name).convert("RGB") 
-width = image.width
-height = image.height
 
-def convert_image_to_matrix(image_file:Image)->list:
+def main():
+    image = Image.open(file_name).convert("RGB") 
+    width = image.width
+    height = image.height
+
+    image_in_matrix = convert_image_to_matrix(image, height, width)
+
+    # TODO change this to a filter selection function
+    grayed_image_in_matrix = filters.grayscale(image_in_matrix, height, width)
+
+    save_matrix_to_image(grayed_image_in_matrix, path)
+    
+    image.close()    
+    return 0
+
+
+def convert_image_to_matrix(image_file, image_height, image_width):
     flat_image = image_file.get_flattened_data()
-    image_in_2d = []
+    image_in_matrix = []
 
-    for r in range(height):
+    for r in range(image_height):
         row = []
         for c in range(width):
             row.append(flat_image[r * width + c])
         image_in_2d.append(row)
-    return image_in_2d
-
-matrix = convert_image_to_matrix(image)
-
-
-
-
-
-
-def convert_matrix_to_image(matrix:list)->Image.Image:
-    out_array = numpy.array(matrix, dtype=numpy.uint8)
-    filtered_image = Image.fromarray(out_array)
-    return filtered_image
