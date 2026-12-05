@@ -16,5 +16,8 @@ def convert_image_to_matrix(image_file):
         for c in range(width):
             row.append(flat_image[r * width + c])
         image_in_2d.append(row)
+<<<<<<< HEAD
 
 image.close()
+=======
+>>>>>>> 002f349024d7da4e8f367a986627e2155601be69
