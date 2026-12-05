@@ -8,3 +8,5 @@ image = Image.open(file_name).convert("RGB")
 print(image)
 
 print(67)
+
+print("HI")
