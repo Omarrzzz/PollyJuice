@@ -5,7 +5,7 @@
 #### Done
 - [ ]
 #### Working on
-- 
+-
 
 ## Magdy
 
@@ -14,9 +14,13 @@
 - [#] image to 3d-matrix handling
 - [#] 3d-matrix to image handling
 - [#] image creation
+- [#] filter choice handling
+- [#] brightness filter
+- [#] image loading and saving helpers
+- [#] sequential filter application workflow
 
 #### Working on
-- filter choice handling
+- 
 
 ## Seif
 #### Done
