@@ -1,55 +1,55 @@
-from PIL import Image
+import filters
 import numpy
 import os
 
-import filters
+from PIL import Image
+from simple_image_handler import *
 
-file_name = input("File Name: ").strip()
-path = input("Distination to save the image: ").strip() or "~/Pictures/"
-path = os.path.expanduser(path) ## replaces ~ with the coorespining distination 
+FILTER_LIST = ["Grayscale", "Brightness"]
+BRIGHTNESS_FACTOR_RANGE = (0, 2)
 
 
 def main():
-    image = Image.open(file_name).convert("RGB") 
-    width = image.width
-    height = image.height
+    print_header()
+    still_adding_a_filter = True
 
-    image_in_matrix = convert_image_to_matrix(image, height, width)
+    image_path = get_image_path_from_terminal()
+    image = convert_image_to_RGB_matrix(image_path)
+    buffered_image = np.copy(image)
 
-    # TODO change this to a filter selection function
-    grayed_image_in_matrix = filters.grayscale(image_in_matrix, height, width)
+    height, width = len(image), len(image[0])
 
-    save_matrix_to_image(grayed_image_in_matrix, path)
+
+    while still_adding_a_filter:
+        filter_index = choose_filter(FILTER_LIST)
+        
+        match filter_index:
+            case 0:
+                buffered_image = filters.grayscale(buffered_image, height, width)
+            case 1:
+                factor = get_effect_factor(FILTER_LIST[filter_index], BRIGHTNESS_FACTOR_RANGE)
+                buffered_image = filters.brightness(buffered_image, factor)
+
+        still_adding_a_filter = input("Do you wish to add another filter[yes/no]: ").lower() == "yes"
+
+    filtered_image = convert_matrix_to_image(buffered_image)
+    save_path = get_image_save_path()
+
+    save_image_to_path(filtered_image, save_path)
     
-    image.close()    
     return 0
 
-
-def convert_image_to_matrix(image_file, image_height, image_width):
-    flat_image = image_file.get_flattened_data()
-    image_in_matrix = []
-
-    for r in range(image_height):
-        row = []
-        for c in range(image_width):
-            row.append(flat_image[r * image_width + c])
-        image_in_matrix.append(row)
-    return image_in_matrix
-
-def convert_matrix_to_image(matrix: list) -> Image.Image:
-    out_array = numpy.array(matrix, dtype=numpy.uint8)
-    filtered_image = Image.fromarray(out_array)
-    return filtered_image
-
-
-def save_matrix_to_image(matrix, output_path):
-    out_image = convert_matrix_to_image(matrix)
-
-    if os.path.isdir(output_path):
-        out_image.save(os.path.join(output_path, "Output_image.png"))
-    else:
-        out_image.save(output_path)
-    return 0
+def print_header():
+    cyan = "\033[96m"
+    reset = "\033[0m"
+    banner = r"""
+ ____    ___   _      _     __   __        _   _   _   ___    ____  _____
+|  _ \  / _ \ | |    | |    \ \ / /       | | | | | | |_ _|  / ___|| ____|
+| |_) || | | || |    | |     \ V /     _  | | | | | |  | |  | |  |  _|
+|  __/ | |_| || |___ | |___   | |     | |_| | | |_| |  | |  | |___ | |___
+|_|     \___/ |_____||_____|  |_|      \___/   \___/  |___|  \____||_____|
+    """
+    print(f"{cyan}{banner}{reset}")
 
 if __name__ == "__main__":
     main()
