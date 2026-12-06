@@ -5,6 +5,7 @@ import os
 from PIL import Image
 from simple_image_handler import *
 
+# The menu order matches the cases in the filter-selection loop below.
 FILTER_LIST = ["Grayscale", "Brightness"]
 BRIGHTNESS_FACTOR_RANGE = (0, 2)
 
@@ -13,6 +14,7 @@ def main():
     print_header()
     still_adding_a_filter = True
 
+    # Load the source image as an RGB matrix for pixel-by-pixel processing.
     image_path = get_image_path_from_terminal()
     image = convert_image_to_RGB_matrix(image_path)
     buffered_image = np.copy(image)
@@ -20,6 +22,7 @@ def main():
     height, width = len(image), len(image[0])
 
 
+    # Apply each selected filter to the result of the previous one.
     while still_adding_a_filter:
         filter_index = choose_filter(FILTER_LIST)
         
@@ -32,6 +35,7 @@ def main():
 
         still_adding_a_filter = input("Do you wish to add another filter[yes/no]: ").lower() == "yes"
 
+    # Convert the final matrix back to an image and save it.
     filtered_image = convert_matrix_to_image(buffered_image)
     save_path = get_image_save_path()
 
