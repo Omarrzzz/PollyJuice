@@ -3,10 +3,10 @@
 
 ## Omar
 #### Done
-- [ ]
+- [#] Converting Matrix back to image
 #### Working on
--
-
+- [ ] Posterize filter
+- [ ] Contrast filter
 ## Magdy
 
 #### Done
