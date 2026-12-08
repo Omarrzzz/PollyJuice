@@ -7,6 +7,10 @@ import numpy as np
 
 # Weight each RGB channel when calculating a pixel's gray value.
 LUMINOSITY = [0.21, 0.72, 0.07]
+# Total possible values per 8-bit RGB channel
+MAX_COLOR_VALUE = 256
+# The start point used as a pivot when increasing or decreasing contrast
+MID_GRAY = 128
 
 
 
@@ -47,11 +51,53 @@ def brightness(image_in_matrix, factor:float):
 
     return brightend_image
 
-# TODO Contrast effect
+
+
+def contrast(image_in_matrix, factor: float):
+    height = len(image_in_matrix)
+    width = len(image_in_matrix[0])
+            
+    contrasted_image = np.zeros((height, width, 3), dtype=np.uint8)
+    # increasing or decreasing each channel distance from MID_GRAY and clamp from 0-255.
+    for r in range(height):
+        for c in range(width):
+            red_pixel = max(0, min(255, int(MID_GRAY + factor * (int(image_in_matrix[r][c][0]) - MID_GRAY))))
+            green_pixel = max(0, min(255, int(MID_GRAY + factor * (int(image_in_matrix[r][c][1]) - MID_GRAY))))
+            blue_pixel = max(0, min(255, int(MID_GRAY + factor * (int(image_in_matrix[r][c][2]) - MID_GRAY))))
+            
+            contrasted_image[r, c] = red_pixel, green_pixel, blue_pixel
+
+    return contrasted_image
+
+
+
 
 # TODO Saturation effect
 
-# TODO Postraize effect
+
+
+
+def posterize(image_in_matrix, levels: int):
+    height = len(image_in_matrix)
+    width = len(image_in_matrix[0])
+    
+    posterized_image = np.zeros((height, width, 3), dtype=np.uint8)
+    # Calculate the bucket size for each allowed color level.
+    levels = max(1, int(levels))
+    step = MAX_COLOR_VALUE // levels
+    # Snap each RGB channel down to the nearest step multiple.
+    for r in range(height):
+        for c in range(width):
+            red_pixel = (image_in_matrix[r][c][0] // step) * step
+            green_pixel = (image_in_matrix[r][c][1] // step) * step
+            blue_pixel = (image_in_matrix[r][c][2] // step) * step
+
+            posterized_image[r, c] = red_pixel, green_pixel, blue_pixel
+    
+    return posterized_image
+
+
+
 
 # TODO Edge detection
   

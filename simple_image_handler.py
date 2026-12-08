@@ -38,7 +38,7 @@ def save_image_to_path(final_image, save_path):
 def get_effect_factor(effect_name, range:tuple):
     # Ask for the multiplier used by effects such as brightness.
     try:
-        factor = float(input(f"Input the factore from {range[0]} to {range[-1]} for the effect {effect_name}"))
+        factor = float(input(f"Input the factore from {range[0]} to {range[-1]} for the effect {effect_name}: "))
     except TypeError:
         while True:
             try:
