@@ -4,9 +4,10 @@
 ## Omar
 #### Done
 - [#] Converting Matrix back to image
+- [#] Posterize filter
+- [#] Contrast filter
 #### Working on
-- [ ] Posterize filter
-- [ ] Contrast filter
+- [ ]
 ## Magdy
 
 #### Done
