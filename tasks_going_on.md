@@ -3,7 +3,7 @@
 
 ## Omar
 #### Done
-- [#] Converting Matrix back to image
+- [#] 3d-matrix to image handling
 - [#] Posterize filter
 - [#] Contrast filter
 #### Working on
@@ -13,7 +13,6 @@
 #### Done
 - [#] grayscale filter
 - [#] image to 3d-matrix handling
-- [#] 3d-matrix to image handling
 - [#] image creation
 - [#] filter choice handling
 - [#] brightness filter

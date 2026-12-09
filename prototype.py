@@ -22,7 +22,6 @@ def main():
 
     height, width = len(image), len(image[0])
 
-
     # Apply each selected filter to the result of the previous one.
     while still_adding_a_filter:
         filter_index = choose_filter(FILTER_LIST)
@@ -34,11 +33,12 @@ def main():
                 factor = get_effect_factor(FILTER_LIST[filter_index], BRIGHTNESS_FACTOR_RANGE)
                 buffered_image = filters.brightness(buffered_image, factor)
             case 2:
-                level = get_effect_factor(FILTER_LIST[filter_index], POSTERIZE_LEVEL_RANGE)
-                buffered_image = filters.posterize(buffered_image, level)
+                factor = get_effect_factor(FILTER_LIST[filter_index], POSTERIZE_LEVEL_RANGE)
+                buffered_image = filters.posterize(buffered_image, factor)
             case 3:
                 factor = get_effect_factor(FILTER_LIST[filter_index], CONTRAST_FACTOR_RANGE)
                 buffered_image = filters.contrast(buffered_image, factor)
+                
         still_adding_a_filter = input("Do you wish to add another filter[yes/no]: ").lower() == "yes"
 
     # Convert the final matrix back to an image and save it.
@@ -55,7 +55,7 @@ def print_header():
     banner = r"""
  ____    ___   _      _     __   __        _   _   _   ___    ____  _____
 |  _ \  / _ \ | |    | |    \ \ / /       | | | | | | |_ _|  / ___|| ____|
-| |_) || | | || |    | |     \ V /     _  | | | | | |  | |  | |  |  _|
+| |_) || | | || |    | |     \ V /     _  | | | | | |  | |  | |    |  _|
 |  __/ | |_| || |___ | |___   | |     | |_| | | |_| |  | |  | |___ | |___
 |_|     \___/ |_____||_____|  |_|      \___/   \___/  |___|  \____||_____|
     """

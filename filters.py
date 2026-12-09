@@ -61,9 +61,9 @@ def contrast(image_in_matrix, factor: float):
     # increasing or decreasing each channel distance from MID_GRAY and clamp from 0-255.
     for r in range(height):
         for c in range(width):
-            red_pixel = max(0, min(255, int(MID_GRAY + factor * (int(image_in_matrix[r][c][0]) - MID_GRAY))))
-            green_pixel = max(0, min(255, int(MID_GRAY + factor * (int(image_in_matrix[r][c][1]) - MID_GRAY))))
-            blue_pixel = max(0, min(255, int(MID_GRAY + factor * (int(image_in_matrix[r][c][2]) - MID_GRAY))))
+            red_pixel = max(0, min(255, round(MID_GRAY + factor * (round(image_in_matrix[r][c][0]) - MID_GRAY))))
+            green_pixel = max(0, min(255, round(MID_GRAY + factor * (round(image_in_matrix[r][c][1]) - MID_GRAY))))
+            blue_pixel = max(0, min(255, round(MID_GRAY + factor * (round(image_in_matrix[r][c][2]) - MID_GRAY))))
             
             contrasted_image[r, c] = red_pixel, green_pixel, blue_pixel
 
@@ -77,7 +77,7 @@ def contrast(image_in_matrix, factor: float):
 
 
 
-def posterize(image_in_matrix, levels: int):
+def posterize(image_in_matrix, levels):
     height = len(image_in_matrix)
     width = len(image_in_matrix[0])
     
