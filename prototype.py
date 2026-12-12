@@ -6,10 +6,13 @@ from PIL import Image
 from simple_image_handler import *
 
 # The menu order matches the cases in the filter-selection loop below.
-FILTER_LIST = ["Grayscale", "Brightness", "Posterize", "Contrast"]
+FILTER_LIST = ["Grayscale", "Brightness", "Posterize", "Contrast", "Saturation", "Pixelate", "Blur"]
 BRIGHTNESS_FACTOR_RANGE = (0, 2)
 POSTERIZE_LEVEL_RANGE = (2, 16)
 CONTRAST_FACTOR_RANGE = (0, 3)
+SATURATION_FACTOR_RANGE = (0, 3)
+PIXELATION_FACTOR_RANGE = (2, 50)
+BLUR_FACTOR_RANGE = (1, 10)
 
 def main():
     print_header()
@@ -39,6 +42,16 @@ def main():
             case 3:
                 factor = get_effect_factor(FILTER_LIST[filter_index], CONTRAST_FACTOR_RANGE)
                 buffered_image = filters.contrast(buffered_image, factor)
+            case 4:
+                factor = get_effect_factor(FILTER_LIST[filter_index], SATURATION_FACTOR_RANGE)
+                buffered_image = filters.saturation(buffered_image, factor)
+            case 5:
+                factor = get_effect_factor(FILTER_LIST[filter_index], PIXELATION_FACTOR_RANGE)
+                buffered_image = filters.pixelate(buffered_image, factor)
+            case 6:
+                factor = get_effect_factor(FILTER_LIST[filter_index], BLUR_FACTOR_RANGE)
+                buffered_image = filters.blur(buffered_image, factor)
+        
         still_adding_a_filter = input("Do you wish to add another filter[yes/no]: ").lower() == "yes"
 
     # Convert the final matrix back to an image and save it.

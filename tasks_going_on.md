@@ -6,10 +6,11 @@
 - [#] Converting Matrix back to image
 - [#] Posterize filter
 - [#] Contrast filter
+- [#] Saturation effect
+- [#] Pixelate
+- [#] Blur
 #### Working on
-- [ ] Saturation effect
-- [ ] Pixelate
-- [ ] Blur
+- [ ] 
 ## Magdy
 
 #### Done
