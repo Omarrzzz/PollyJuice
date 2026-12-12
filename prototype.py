@@ -29,6 +29,7 @@ def main():
     # Apply each selected filter to the result of the previous one.
     while still_adding_a_filter:
         filter_index = choose_filter(FILTER_LIST)
+        # Save the elements index from the list first so you can use the name of the filter instead
         selected_filter = FILTER_LIST[filter_index]
 
         match selected_filter:
