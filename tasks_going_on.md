@@ -7,8 +7,8 @@
 - [#] Posterize filter
 - [#] Contrast filter
 - [#] Saturation effect
-- [#] Pixelate
-- [#] Blur
+- [#] Pixelate filter
+- [#] Blur filter
 #### Working on
 - [ ] 
 ## Magdy
