@@ -39,8 +39,8 @@ def main():
                 factor = get_effect_factor(FILTER_LIST[filter_index], BRIGHTNESS_FACTOR_RANGE)
                 buffered_image = filters.brightness(buffered_image, factor)
             case "Posterize":
-                level = get_effect_factor(FILTER_LIST[filter_index], POSTERIZE_LEVEL_RANGE)
-                buffered_image = filters.posterize(buffered_image, level)
+                factor = get_effect_factor(FILTER_LIST[filter_index], POSTERIZE_LEVEL_RANGE)
+                buffered_image = filters.posterize(buffered_image, factor)
             case "Contrast":
                 factor = get_effect_factor(FILTER_LIST[filter_index], CONTRAST_FACTOR_RANGE)
                 buffered_image = filters.contrast(buffered_image, factor)
