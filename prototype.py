@@ -29,26 +29,27 @@ def main():
     # Apply each selected filter to the result of the previous one.
     while still_adding_a_filter:
         filter_index = choose_filter(FILTER_LIST)
-        
-        match filter_index:
-            case 0:
+        selected_filter = FILTER_LIST[filter_index]
+
+        match selected_filter:
+            case "Grayscale":
                 buffered_image = filters.grayscale(buffered_image, height, width)
-            case 1:
+            case "Brightness":
                 factor = get_effect_factor(FILTER_LIST[filter_index], BRIGHTNESS_FACTOR_RANGE)
                 buffered_image = filters.brightness(buffered_image, factor)
-            case 2:
+            case "Posterize":
                 level = get_effect_factor(FILTER_LIST[filter_index], POSTERIZE_LEVEL_RANGE)
                 buffered_image = filters.posterize(buffered_image, level)
-            case 3:
+            case "Contrast":
                 factor = get_effect_factor(FILTER_LIST[filter_index], CONTRAST_FACTOR_RANGE)
                 buffered_image = filters.contrast(buffered_image, factor)
-            case 4:
+            case "Saturation":
                 factor = get_effect_factor(FILTER_LIST[filter_index], SATURATION_FACTOR_RANGE)
                 buffered_image = filters.saturation(buffered_image, factor)
-            case 5:
+            case "Pixelate":
                 factor = get_effect_factor(FILTER_LIST[filter_index], PIXELATION_FACTOR_RANGE)
                 buffered_image = filters.pixelate(buffered_image, factor)
-            case 6:
+            case "Blur":
                 factor = get_effect_factor(FILTER_LIST[filter_index], BLUR_FACTOR_RANGE)
                 buffered_image = filters.blur(buffered_image, factor)
         
