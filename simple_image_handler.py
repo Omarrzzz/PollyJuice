@@ -62,7 +62,7 @@ def choose_filter(filters_list:list)->int:
         try:
             choice = int(input(f"Your choice {1}-{filters_count}: ").strip())
             
-            if choice <= filters_count and filters_count > 0:
+            if choice <= filters_count and choice > 0:
                 break
         except:
             continue
