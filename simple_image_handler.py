@@ -45,7 +45,7 @@ def get_effect_factor(effect_name, range:tuple):
                 factor = float(input("Ivalid factor, try again from -100 to 100: "))
                 if factor <= 100 and factor >= -100:
                     break
-            except TypeError:
+            except:
                 continue
             break
     return factor
@@ -64,7 +64,7 @@ def choose_filter(filters_list:list)->int:
             
             if choice <= filters_count and filters_count > 0:
                 break
-        except TypeError:
+        except:
             continue
         break
 
