@@ -1,4 +1,5 @@
 import filters
+import math
 import numpy
 import os
 
@@ -28,32 +29,8 @@ def main():
 
     # Apply each selected filter to the result of the previous one.
     while still_adding_a_filter:
-        filter_index = choose_filter(FILTER_LIST)
-        # Save the elements index from the list first so you can use the name of the filter instead
-        selected_filter = FILTER_LIST[filter_index]
+        buffered_image = select_filter(buffered_image, height, width)
 
-        match selected_filter:
-            case "Grayscale":
-                buffered_image = filters.grayscale(buffered_image, height, width)
-            case "Brightness":
-                factor = get_effect_factor(FILTER_LIST[filter_index], BRIGHTNESS_FACTOR_RANGE)
-                buffered_image = filters.brightness(buffered_image, factor)
-            case "Posterize":
-                factor = get_effect_factor(FILTER_LIST[filter_index], POSTERIZE_LEVEL_RANGE)
-                buffered_image = filters.posterize(buffered_image, factor)
-            case "Contrast":
-                factor = get_effect_factor(FILTER_LIST[filter_index], CONTRAST_FACTOR_RANGE)
-                buffered_image = filters.contrast(buffered_image, factor)
-            case "Saturation":
-                factor = get_effect_factor(FILTER_LIST[filter_index], SATURATION_FACTOR_RANGE)
-                buffered_image = filters.saturation(buffered_image, factor)
-            case "Pixelate":
-                factor = get_effect_factor(FILTER_LIST[filter_index], PIXELATION_FACTOR_RANGE)
-                buffered_image = filters.pixelate(buffered_image, factor)
-            case "Blur":
-                factor = get_effect_factor(FILTER_LIST[filter_index], BLUR_FACTOR_RANGE)
-                buffered_image = filters.blur(buffered_image, factor)
-        
         still_adding_a_filter = input("Do you wish to add another filter[yes/no]: ").lower() == "yes"
 
     # Convert the final matrix back to an image and save it.
@@ -63,6 +40,35 @@ def main():
     save_image_to_path(filtered_image, save_path)
     
     return 0
+
+def select_filter(buffered_image, height, width):
+    filter_index = choose_filter(FILTER_LIST)
+    # Save the elements index from the list first so you can use the name of the filter instead
+    selected_filter = FILTER_LIST[filter_index]
+
+    match selected_filter:
+        case "Grayscale":
+            buffered_image = filters.grayscale(buffered_image, height, width)
+        case "Brightness":
+            factor = get_effect_factor(FILTER_LIST[filter_index], BRIGHTNESS_FACTOR_RANGE)
+            buffered_image = filters.brightness(buffered_image, factor)
+        case "Posterize":
+            factor = get_effect_factor(FILTER_LIST[filter_index], POSTERIZE_LEVEL_RANGE)
+            buffered_image = filters.posterize(buffered_image, factor)
+        case "Contrast":
+            factor = get_effect_factor(FILTER_LIST[filter_index], CONTRAST_FACTOR_RANGE)
+            buffered_image = filters.contrast(buffered_image, factor)
+        case "Saturation":
+            factor = get_effect_factor(FILTER_LIST[filter_index], SATURATION_FACTOR_RANGE)
+            buffered_image = filters.saturation(buffered_image, factor)
+        case "Pixelate":
+            factor = get_effect_factor(FILTER_LIST[filter_index], PIXELATION_FACTOR_RANGE)
+            buffered_image = filters.pixelate(buffered_image, factor)
+        case "Blur":
+            factor = get_effect_factor(FILTER_LIST[filter_index], BLUR_FACTOR_RANGE)
+            buffered_image = filters.blur(buffered_image, factor)
+
+    return buffered_image
 
 def print_header():
     cyan = "\033[96m"

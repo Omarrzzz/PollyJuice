@@ -168,13 +168,4 @@ def blur(image_in_matrix, radius):
 
     return blurred_image
 
-
-
-
-
-# TODO Edge detection
-
-
-
-
 # TODO Sharpness effect
