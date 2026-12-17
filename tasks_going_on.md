@@ -10,7 +10,7 @@
 - [#] Pixelate filter
 - [#] Blur filter
 #### Working on
-- [ ] 
+- [ ] GUI
 ## Magdy
 
 #### Done
