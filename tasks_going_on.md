@@ -9,8 +9,9 @@
 - [#] Saturation effect
 - [#] Pixelate filter
 - [#] Blur filter
+- [#] GUI
 #### Working on
-- [ ] GUI
+- [ ] 
 ## Magdy
 
 #### Done
