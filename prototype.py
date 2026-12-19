@@ -97,7 +97,7 @@ def select_filter(buffered_image, height, width):
             factor = get_effect_factor(FILTER_LIST[filter_index], SHARPNESS_FACTOR_RANGE)
             buffered_image = filters.sharpness(buffered_image, factor)
         case "Sepia":
-            buffered_image = filters.sepia(buffered_image, height, width)
+            buffered_image = filters.sepia(buffered_image)
         case "Threshold":
             factor = get_effect_factor(FILTER_LIST[filter_index], THRESHOLD_FACTOR_RANGE)
             buffered_image = filters.threshold(buffered_image, factor)

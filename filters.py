@@ -202,7 +202,7 @@ def sharpness(image_in_matrix, factor: float):
     return sharpened_image
 
 
-def sepia(image_in_matrix):
+def sepia(image_in_matrix, height:int, width:int):
     height = len(image_in_matrix)
     width = len(image_in_matrix[0])
 
