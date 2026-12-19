@@ -16,7 +16,13 @@ FILTER_CONFIG = {
     "Saturation": (0.0, 3.0, 1.0, False, 300),
     "Pixelate":   (2, 50, 10, True, 48),
     "Blur":       (1, 10, 2, True, 9),
+    "Sharpness":   (0.0, 3.0, 1.0, False, 300),
+    "Sepia":       None,
+    "Threshold":   (0, 255, 128, True, 255),
+    "Edge_detect": (0.0, 3.0, 1.0, False, 300),
+    "Vignette":    (0.0, 3.0, 1.0, False, 100),
 }
+
 
 # Automatically derived from FILTER_CONFIG so you only ever edit values in one place.
 FILTER_LIST = list(FILTER_CONFIG.keys())
@@ -26,6 +32,14 @@ CONTRAST_FACTOR_RANGE   = FILTER_CONFIG["Contrast"][:2]
 SATURATION_FACTOR_RANGE = FILTER_CONFIG["Saturation"][:2]
 PIXELATION_FACTOR_RANGE = FILTER_CONFIG["Pixelate"][:2]
 BLUR_FACTOR_RANGE       = FILTER_CONFIG["Blur"][:2]
+SHARPNESS_FACTOR_RANGE  = FILTER_CONFIG["Sharpness"][:2]
+THRESHOLD_FACTOR_RANGE  = FILTER_CONFIG["Threshold"][:2]
+EDGE_DETECT_FACTOR_RANGE = FILTER_CONFIG["Edge_detect"][:2]
+VIGNETTE_FACTOR_RANGE    = FILTER_CONFIG["Vignette"][:2] 
+
+
+
+
 
 def main():
     print_header()
@@ -79,6 +93,20 @@ def select_filter(buffered_image, height, width):
         case "Blur":
             factor = get_effect_factor(FILTER_LIST[filter_index], BLUR_FACTOR_RANGE)
             buffered_image = filters.blur(buffered_image, factor)
+        case "Sharpness":
+            factor = get_effect_factor(FILTER_LIST[filter_index], SHARPNESS_FACTOR_RANGE)
+            buffered_image = filters.sharpness(buffered_image, factor)
+        case "Sepia":
+            buffered_image = filters.sepia(buffered_image, height, width)
+        case "Threshold":
+            factor = get_effect_factor(FILTER_LIST[filter_index], THRESHOLD_FACTOR_RANGE)
+            buffered_image = filters.threshold(buffered_image, factor)
+        case "Edge_detect":
+            factor = get_effect_factor(FILTER_LIST[filter_index], EDGE_DETECT_FACTOR_RANGE)
+            buffered_image = filters.edge_detect(buffered_image, factor)
+        case "Vignette":
+            factor = get_effect_factor(FILTER_LIST[filter_index], VIGNETTE_FACTOR_RANGE)
+            buffered_image = filters.vignette(buffered_image, factor)
 
     return buffered_image
 

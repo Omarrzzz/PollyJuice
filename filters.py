@@ -168,4 +168,151 @@ def blur(image_in_matrix, radius):
 
     return blurred_image
 
-# TODO Sharpness effect
+LUMINOSITY = [0.299, 0.587, 0.114]
+
+
+def sharpness(image_in_matrix, factor: float):
+    height = len(image_in_matrix)
+    width = len(image_in_matrix[0])
+
+    sharpened_image = np.zeros((height, width, 3), dtype=np.uint8)
+    src = image_in_matrix.astype(np.float32)
+
+    # Blend between original (factor=0), base kernel (factor=1), and stronger sharpening
+    for r in range(height):
+        for c in range(width):
+            center = src[r, c]
+
+            # Neighbour sums (0 if outside image border)
+            top = src[r - 1, c] if r > 0 else center
+            bottom = src[r + 1, c] if r < height - 1 else center
+            left = src[r, c - 1] if c > 0 else center
+            right = src[r, c + 1] if c < width - 1 else center
+
+            # Standard 4-neighbour sharpening formula
+            sharpened = 5.0 * center - (top + bottom + left + right)
+            final_rgb = center + factor * (sharpened - center)
+
+            red_pixel = max(0, min(255, int(round(final_rgb[0]))))
+            green_pixel = max(0, min(255, int(round(final_rgb[1]))))
+            blue_pixel = max(0, min(255, int(round(final_rgb[2]))))
+
+            sharpened_image[r, c] = red_pixel, green_pixel, blue_pixel
+
+    return sharpened_image
+
+
+def sepia(image_in_matrix):
+    height = len(image_in_matrix)
+    width = len(image_in_matrix[0])
+
+    sepia_image = np.zeros((height, width, 3), dtype=np.uint8)
+
+    for r in range(height):
+        for c in range(width):
+            r_val = round(image_in_matrix[r][c][0])
+            g_val = round(image_in_matrix[r][c][1])
+            b_val = round(image_in_matrix[r][c][2])
+
+            # Warm brown-toned sepia conversion
+            red_pixel = max(0, min(255, int(round(0.393 * r_val + 0.769 * g_val + 0.189 * b_val))))
+            green_pixel = max(0, min(255, int(round(0.349 * r_val + 0.686 * g_val + 0.168 * b_val))))
+            blue_pixel = max(0, min(255, int(round(0.272 * r_val + 0.534 * g_val + 0.131 * b_val))))
+
+            sepia_image[r, c] = red_pixel, green_pixel, blue_pixel
+
+    return sepia_image
+
+
+def threshold(image_in_matrix, level: int):
+    height = len(image_in_matrix)
+    width = len(image_in_matrix[0])
+
+    threshold_image = np.zeros((height, width, 3), dtype=np.uint8)
+
+    for r in range(height):
+        for c in range(width):
+            r_val = round(image_in_matrix[r][c][0])
+            g_val = round(image_in_matrix[r][c][1])
+            b_val = round(image_in_matrix[r][c][2])
+
+            # Brightness check before turning pure black or pure white
+            gray = r_val * LUMINOSITY[0] + g_val * LUMINOSITY[1] + b_val * LUMINOSITY[2]
+
+            if gray >= level:
+                red_pixel, green_pixel, blue_pixel = 255, 255, 255
+            else:
+                red_pixel, green_pixel, blue_pixel = 0, 0, 0
+
+            threshold_image[r, c] = red_pixel, green_pixel, blue_pixel
+
+    return threshold_image
+
+
+def edge_detect(image_in_matrix, strength: float):
+    height = len(image_in_matrix)
+    width = len(image_in_matrix[0])
+
+    edge_image = np.zeros((height, width, 3), dtype=np.uint8)
+    src = image_in_matrix.astype(np.float32)
+
+    # Precompute grayscale brightness per pixel
+    gray = (
+        src[:, :, 0] * LUMINOSITY[0]
+        + src[:, :, 1] * LUMINOSITY[1]
+        + src[:, :, 2] * LUMINOSITY[2]
+    )
+
+    for r in range(1, height - 1):
+        for c in range(1, width - 1):
+            # Horizontal change (left vs right neighbours)
+            gx = (
+                -gray[r - 1, c - 1] + gray[r - 1, c + 1]
+                - 2 * gray[r, c - 1] + 2 * gray[r, c + 1]
+                - gray[r + 1, c - 1] + gray[r + 1, c + 1]
+            )
+
+            # Vertical change (top vs bottom neighbours)
+            gy = (
+                -gray[r - 1, c - 1] - 2 * gray[r - 1, c] - gray[r - 1, c + 1]
+                + gray[r + 1, c - 1] + 2 * gray[r + 1, c] + gray[r + 1, c + 1]
+            )
+
+            # Edge strength using ** 0.5 instead of importing math
+            edge_val = max(0, min(255, int(round(((gx * gx + gy * gy) ** 0.5) * strength))))
+            edge_image[r, c] = edge_val, edge_val, edge_val
+
+    return edge_image
+
+
+def vignette(image_in_matrix, strength: float):
+    height = len(image_in_matrix)
+    width = len(image_in_matrix[0])
+
+    vignette_image = np.zeros((height, width, 3), dtype=np.uint8)
+
+    center_r = (height - 1) / 2
+    center_c = (width - 1) / 2
+    max_dist = (center_r ** 2 + center_c ** 2) ** 0.5
+
+    if max_dist == 0:
+        return image_in_matrix.astype(np.uint8).copy()
+
+    # Keep strength between 0 and 1 so corners darken smoothly
+    strength = max(0, min(1, strength))
+
+    for r in range(height):
+        for c in range(width):
+            dist = ((r - center_r) ** 2 + (c - center_c) ** 2) ** 0.5
+            norm_dist = dist / max_dist
+
+            # Darken toward the edges while keeping the center brighter
+            factor = max(0, 1 - strength * (norm_dist ** 4))
+
+            red_pixel = max(0, min(255, int(round(image_in_matrix[r][c][0] * factor))))
+            green_pixel = max(0, min(255, int(round(image_in_matrix[r][c][1] * factor))))
+            blue_pixel = max(0, min(255, int(round(image_in_matrix[r][c][2] * factor))))
+
+            vignette_image[r, c] = red_pixel, green_pixel, blue_pixel
+
+    return vignette_image
