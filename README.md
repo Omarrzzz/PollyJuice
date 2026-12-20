@@ -15,9 +15,7 @@
 	- **os :**
 			- *To validate the images paths (Default library, doesn't need installation).*
 - ##### **The installation command :-**
-	```
-pip install customtkinter pillow numpy
-	```
+	`pip install customtkinter pillow numpy`
 **Paste this command inside your terminal**
 <br>
 ## **2. Filters Information**
