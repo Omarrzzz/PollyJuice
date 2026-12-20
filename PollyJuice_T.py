@@ -1,44 +1,74 @@
-import filters
-import math
-import numpy
 import os
 
-from PIL import Image
-from simple_image_handler import *
+import numpy as np
 
-# The menu order matches the cases in the filter-selection loop below.
-# Each entry: (min_val, max_val, default_val, is_int, num_steps) or None if no factor is needed.
-FILTER_CONFIG = {
-    "Grayscale":  None,
-    "Brightness": (0.0, 2.0, 1.0, False, 200),
-    "Posterize":  (2, 16, 4, True, 14),
-    "Contrast":   (0.0, 3.0, 1.0, False, 300),
-    "Saturation": (0.0, 3.0, 1.0, False, 300),
-    "Pixelate":   (2, 50, 10, True, 48),
-    "Blur":       (1, 10, 2, True, 9),
-    "Sharpness":   (0.0, 3.0, 1.0, False, 300),
-    "Sepia":       None,
-    "Threshold":   (0, 255, 128, True, 255),
-    "Edge_detect": (0.0, 3.0, 1.0, False, 300),
-    "Vignette":    (0.0, 3.0, 1.0, False, 100),
-}
-
-
-# Automatically derived from FILTER_CONFIG so you only ever edit values in one place.
-FILTER_LIST = list(FILTER_CONFIG.keys())
-BRIGHTNESS_FACTOR_RANGE = FILTER_CONFIG["Brightness"][:2]
-POSTERIZE_LEVEL_RANGE   = FILTER_CONFIG["Posterize"][:2]
-CONTRAST_FACTOR_RANGE   = FILTER_CONFIG["Contrast"][:2]
-SATURATION_FACTOR_RANGE = FILTER_CONFIG["Saturation"][:2]
-PIXELATION_FACTOR_RANGE = FILTER_CONFIG["Pixelate"][:2]
-BLUR_FACTOR_RANGE       = FILTER_CONFIG["Blur"][:2]
-SHARPNESS_FACTOR_RANGE  = FILTER_CONFIG["Sharpness"][:2]
-THRESHOLD_FACTOR_RANGE  = FILTER_CONFIG["Threshold"][:2]
-EDGE_DETECT_FACTOR_RANGE = FILTER_CONFIG["Edge_detect"][:2]
-VIGNETTE_FACTOR_RANGE    = FILTER_CONFIG["Vignette"][:2] 
+import filters
+from filter_config import (
+    BRIGHTNESS_FACTOR_RANGE,
+    BLUR_FACTOR_RANGE,
+    CONTRAST_FACTOR_RANGE,
+    EDGE_DETECT_FACTOR_RANGE,
+    FILTER_LIST,
+    PIXELATION_FACTOR_RANGE,
+    POSTERIZE_LEVEL_RANGE,
+    SATURATION_FACTOR_RANGE,
+    SHARPNESS_FACTOR_RANGE,
+    THRESHOLD_FACTOR_RANGE,
+    VIGNETTE_FACTOR_RANGE,
+)
+from simple_image_handler import (
+    convert_image_to_RGB_matrix,
+    convert_matrix_to_image,
+    save_image_to_path,
+)
 
 
+def get_image_path_from_terminal():
+    # Ask for the file that will be processed.
+    image_path = input("Image path: ").strip()
+    return image_path
 
+def get_image_save_path():
+    # Use the Pictures folder when no output path is provided.
+    path = input("Distination to save the image: ").strip() or "~/Pictures/"
+    path = os.path.expanduser(path) ## replaces ~ with the coorespining distination
+
+    return path 
+
+def get_effect_factor(effect_name, range:tuple)-> float:
+    # Ask for the multiplier used by effects such as brightness.
+    try:
+        factor = float(input(f"Input the factore from {range[0]} to {range[-1]} for the effect {effect_name}: "))
+    except TypeError:
+        while True:
+            try:
+                factor = float(input("Ivalid factor, try again from -100 to 100: "))
+                if factor <= 100 and factor >= -100:
+                    break
+            except:
+                continue
+            break
+    return factor
+
+def choose_filter(filters_list:list)->int:
+    # Show the menu and return the chosen filter's zero-based index.
+    filters_count = len(filters_list)
+    print("Choose a filter:")
+
+    for i, filter_name in enumerate(filters_list, start=1):
+        print(f"{i}. {filter_name}")
+
+    while True:
+        try:
+            choice = int(input(f"Your choice {1}-{filters_count}: ").strip())
+            
+            if choice <= filters_count and choice > 0:
+                break
+        except:
+            continue
+        break
+
+    return (choice - 1)
 
 
 def main():
@@ -97,10 +127,10 @@ def select_filter(buffered_image, height, width):
             factor = get_effect_factor(FILTER_LIST[filter_index], SHARPNESS_FACTOR_RANGE)
             buffered_image = filters.sharpness(buffered_image, factor)
         case "Sepia":
-            buffered_image = filters.sepia(buffered_image)
+            buffered_image = filters.sepia(buffered_image, height, width)
         case "Threshold":
             factor = get_effect_factor(FILTER_LIST[filter_index], THRESHOLD_FACTOR_RANGE)
-            buffered_image = filters.threshold(buffered_image, factor)
+            buffered_image = filters.threshold(buffered_image, round(factor))
         case "Edge_detect":
             factor = get_effect_factor(FILTER_LIST[filter_index], EDGE_DETECT_FACTOR_RANGE)
             buffered_image = filters.edge_detect(buffered_image, factor)

@@ -2,9 +2,8 @@ import customtkinter as ctk
 from tkinter import filedialog, messagebox
 from PIL import Image
 import numpy as np
-from prototype import *
-from filters import *
-from simple_image_handler import *
+import filters
+from filter_config import FILTER_CONFIG
 
 
 
@@ -40,7 +39,6 @@ class App(ctk.CTk):
         # Run
         self.mainloop()
         
-
 
 
 
@@ -151,7 +149,6 @@ class App(ctk.CTk):
 
 
 
-
         def on_slider_move(v):
             cfg = FILTER_CONFIG[self.choice.get()]
             if cfg is not None:
@@ -159,7 +156,6 @@ class App(ctk.CTk):
                 self.val_lbl.configure(text=f"{int(round(v))}" if is_int else f"{v:.2f}")
 
         self.slider.configure(command=on_slider_move)
-
 
 
 
@@ -187,6 +183,7 @@ class App(ctk.CTk):
 
 
 
+
         # Dropdown menu
         ctk.CTkOptionMenu(
             side,
@@ -198,6 +195,7 @@ class App(ctk.CTk):
         self.val_lbl.pack(pady=(10, 2))
         self.slider.configure(command=on_slider_move)
         self.slider.pack(fill="x", padx=16, pady=(0, 14))
+
 
 
 
@@ -232,6 +230,7 @@ class App(ctk.CTk):
 
 
 
+
         # Sync slider visibility and range for the active filter
         update_slider(self.selected_filter)
 
@@ -252,6 +251,7 @@ class App(ctk.CTk):
         card = ctk.CTkFrame(self.screen, corner_radius=12)
         card.pack(side="right", expand=True, fill="both", padx=(0, 12), pady=12)
         self.make_preview(card)
+
 
 
 
@@ -280,6 +280,7 @@ class App(ctk.CTk):
 
 
 
+
         def browse():
             path = filedialog.asksaveasfilename(
                 defaultextension=".png",
@@ -289,6 +290,7 @@ class App(ctk.CTk):
             if path:
                 path_box.delete(0, "end")
                 path_box.insert(0, path)
+
 
 
 

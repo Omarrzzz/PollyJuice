@@ -237,7 +237,7 @@ def threshold(image_in_matrix, level: int):
             b_val = round(image_in_matrix[r][c][2])
 
             # Brightness check before turning pure black or pure white
-            gray = r_val * LUMINOSITY[0] + g_val * LUMINOSITY[1] + b_val * LUMINOSITY[2]
+            gray = round(r_val * LUMINOSITY[0] + g_val * LUMINOSITY[1] + b_val * LUMINOSITY[2])
 
             if gray >= level:
                 red_pixel, green_pixel, blue_pixel = 255, 255, 255

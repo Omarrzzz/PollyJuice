@@ -25,8 +25,6 @@
 - [#] sequential filter application workflow
 
 #### Working on
-- [ ] GUI
-- [ ]
 
 ## Seif
 #### Done
