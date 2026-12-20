@@ -16,8 +16,9 @@
 			- *To validate the images paths (Default library, doesn't need installation).*
 - ##### **The installation command :-**
 	`pip install customtkinter pillow numpy`
-**Paste this command inside your terminal**
-<br>
+	**Paste this command inside your terminal**
+  
+
 ## **2. Filters Information**
 ##### **Grayscale :**
 *Converts the image to black and white by replacing each pixel's RGB colors with a weighted gray value based on human brightness perception.*
@@ -43,3 +44,4 @@
 *Highlights the outlines and boundaries inside the image.*
 ##### **Vignette :**
 *Smoothly darkens the edges and corners while keeping the center bright.*
+
